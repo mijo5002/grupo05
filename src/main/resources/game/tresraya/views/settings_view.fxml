@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox fx:controller="game.tresraya.Controllers.SettingsController" 
+      alignment="CENTER" 
+      spacing="25" 
+      xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1"
+      style="-fx-background-color: #f5f5f5; -fx-padding: 30;">
+      
+    <stylesheets>
+        <URL value="@/game/tresraya/styles.css" />
+    </stylesheets>
+    
+    <Label text="CONFIGURACIÓN" styleClass="title" style="-fx-text-fill: #2c3e50;">
+        <font>
+            <Font name="Arial Rounded MT Bold" size="28.0" />
+        </font>
+    </Label>
+    
+    <VBox alignment="CENTER_LEFT" 
+          spacing="20" 
+          style="-fx-padding: 30; -fx-background-color: white; -fx-background-radius: 10;">
+          
+        <Label text="SELECCIONA TU SÍMBOLO:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 16;"/>
+        
+        <!-- Corrección clave: ToggleGroup como propiedad, no como elemento -->
+        <fx:define>
+            <ToggleGroup fx:id="symbolGroup"/>
+        </fx:define>
+        
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <RadioButton fx:id="radioX" 
+                        text="JUGAR COMO X (Inicias primero)" 
+                        toggleGroup="$symbolGroup" 
+                        selected="true" 
+                        style="-fx-font-size: 14; -fx-text-fill: #2c3e50;"/>
+            <Label text="✕" style="-fx-font-size: 24; -fx-text-fill: #e74c3c; -fx-font-weight: bold;"/>
+        </HBox>
+        
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <RadioButton fx:id="radioO" 
+                        text="JUGAR COMO O (IA inicia)" 
+                        toggleGroup="$symbolGroup"
+                        style="-fx-font-size: 14; -fx-text-fill: #2c3e50;"/>
+            <Label text="○" style="-fx-font-size: 24; -fx-text-fill: #3498db; -fx-font-weight: bold;"/>
+        </HBox>
+    </VBox>
+    
+    <HBox spacing="20" alignment="CENTER">
+        <Button fx:id="btnSave" 
+                text="GUARDAR" 
+                onAction="#handleSave" 
+                styleClass="action-button" 
+                prefWidth="120"/>
+                
+        <Button fx:id="btnCancel" 
+                text="CANCELAR" 
+                onAction="#handleCancel" 
+                styleClass="action-button" 
+                prefWidth="120"/>
+    </HBox>
+</VBox>

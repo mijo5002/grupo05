@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox fx:controller="game.tresraya.Controllers.GameController" 
+      alignment="CENTER" 
+      spacing="30" 
+      xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1"
+      style="-fx-background-color: #f5f5f5; -fx-padding: 20;">
+      
+    <stylesheets>
+        <URL value="@/game/tresraya/styles.css" />
+    </stylesheets>
+    
+    <Label fx:id="lblStatus" styleClass="status-label" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;">
+        <font>
+            <Font name="Arial Rounded MT Bold" size="20.0" />
+        </font>
+    </Label>
+    
+    <GridPane fx:id="gridBoard" styleClass="game-board" hgap="10" vgap="10"
+              style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10;">
+    </GridPane>
+    
+    <HBox spacing="20" alignment="CENTER">
+        <Button fx:id="btnRestart" 
+                text="REINICIAR" 
+                onAction="#handleRestart" 
+                styleClass="action-button" 
+                prefWidth="120"/>
+                
+        <Button fx:id="btnMenu" 
+                text="MENÚ PRINCIPAL" 
+                onAction="#handleReturnToMenu" 
+                styleClass="action-button" 
+                prefWidth="150"/>
+    </HBox>
+</VBox>
